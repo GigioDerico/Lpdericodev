@@ -1,5 +1,7 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
-import LandingPage from "./LandingPage";
+
+const DericoOS = lazy(() => import("./derico-os/DericoOS"));
 import AdminLayout from "./admin/layout";
 import AdminDashboard from "./admin/page";
 import AdminLogin from "./admin/login/page";
@@ -20,7 +22,14 @@ export default function App() {
       {loaded && <IntegrationScripts settings={settings} />}
       <Routes>
         {/* Public Route */}
-        <Route path="/" element={<LandingPage />} />
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={null}>
+              <DericoOS />
+            </Suspense>
+          }
+        />
 
         {/* Admin Routes */}
         <Route path="/admin" element={<AdminLayout />}>
