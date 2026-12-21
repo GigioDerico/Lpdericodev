@@ -281,11 +281,9 @@ const SW={fut:['#0a0718','#38e1ff','#ff7a8a'],plat:['#8ec5ff','#4fc24f','#ff4b3e
 function renderThemes(){$('#themes').innerHTML='<p>Escolha o tema</p>'+Object.keys(SKINS).map(k=>`<button role="menuitemradio" aria-checked="${state.skin===k}" data-skin="${k}"><i>${SW[k].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${esc(SKINS[k])}</button>`).join('');
  $('#themes').querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{setSkin(b.dataset.skin);themes(false)})}
 function themes(open){$('#themes').classList.toggle('open',open);$('#skinBtn').setAttribute('aria-expanded',open);if(open)renderThemes()}
-function setSkin(k){if(!SKINS[k])k='fut';root.dataset.skin=k;state.skin=k;$('#skinBtn').textContent='Tema: '+SKINS[k];try{localStorage.setItem('dos-skin3',k)}catch(e){};paint();drawChars();drawIcons();save()}
+function setSkin(k){if(!SKINS[k])k='plat';root.dataset.skin=k;state.skin=k;$('#skinBtn').textContent='Tema: '+SKINS[k];try{localStorage.setItem('derico-tema',k)}catch(e){};paint();drawChars();drawIcons();save()}
 $('#skinBtn').onclick=e=>{e.stopPropagation();themes(!$('#themes').classList.contains('open'))};
 /* ---------- desktop, menu, clock ---------- */
-$('#phoneBtn').onclick=()=>setPhone(!root.classList.contains('phone'));$('#back').onclick=()=>setPhone(false);
-addEventListener('hashchange',()=>setPhone(location.hash==='#celular'));
 $('#icons').innerHTML=ORDER.map(k=>`<button class="ico" data-open="${k}"><span class="ic" data-ico="${APPS[k].icon}"></span><span>${esc(APPS[k].label)}</span></button>`).join('');
 $('#icons').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
 $('#mascot').onclick=()=>openApp('sobre');
@@ -360,8 +358,8 @@ function paintPlat(t){const D=dark(),W=192,H=108;const ox=(t||0)*5;const wrap=x=
  g.fillStyle='#8f5426';for(let y=96;y<H;y+=4)for(let x=(y*5)%9;x<W;x+=9)g.fillRect(x,y,1,1)}
 let lastF=0;function loop(ts){const sk=root.dataset.skin;if(!reduce&&(sk==='fut'||sk==='plat')&&!document.hidden&&ts-lastF>83){lastF=ts;paint(ts/1000)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-let saved='fut';try{saved=localStorage.getItem('dos-skin3')||'fut'}catch(e){}
-if(!SKINS[saved])saved='fut';
+let saved='plat';try{saved=localStorage.getItem('derico-tema')||'plat'}catch(e){}
+if(!SKINS[saved])saved='plat';
 root.dataset.skin=saved;state.skin=saved;
 paint();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -372,7 +370,7 @@ function restore(d){if(d&&d.open&&d.open.length){state.case=d.case||0;state.lv=d
 /* ---------- boot ---------- */
 const boot=$('#boot');let booted=false;
 function enter(){if(booted)return;booted=true;boot.remove();openApp('sobre')}
-function start(d){setSkin(d?.skin||state.skin);drawChars();if(location.hash==='#celular'||d?.phone)setPhone(true);if(restore(d)){boot.remove();booted=true;return}
+function start(d){setSkin(d?.skin||state.skin);drawChars();if(restore(d)){boot.remove();booted=true;return}
  if(reduce){enter();return}
  const lines=['Memória: 12 anos de produtos ... ok','Carregando cases de produto ... 5 encontrados','Montando o mapa da carreira ... ok','Conectando TypeScript, React e Supabase ... ok'];
  let i=0;const log=$('#bootlog');const step=()=>{if(booted)return;if(i<lines.length){log.insertAdjacentHTML('beforeend','<div>'+esc(lines[i++])+'</div>');setTimeout(step,380)}else{$('#bootgo').hidden=false;setTimeout(enter,1400)}};step();

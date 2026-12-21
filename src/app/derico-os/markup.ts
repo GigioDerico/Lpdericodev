@@ -1,6 +1,5 @@
 // Estrutura fixa da área de trabalho do Derico OS
-export const markup = `<button id="back" type="button">Voltar ao computador</button>
-<div id="screen">
+export const markup = `<div id="screen">
 <canvas id="wall" width="192" height="108" aria-hidden="true"></canvas>
 <div id="boot" role="button" tabindex="0" aria-label="Entrar no Derico OS">
   <div class="logo">Derico OS</div>
@@ -18,8 +17,7 @@ export const markup = `<button id="back" type="button">Voltar ao computador</but
 <footer id="bar">
   <button id="menuBtn" aria-haspopup="true" aria-expanded="false">Derico</button>
   <div id="tabs" aria-label="Janelas abertas"></div>
-  <button id="skinBtn" type="button" aria-haspopup="true" aria-expanded="false">Tema: Futuro 16 bits</button>
-  <button id="phoneBtn" type="button">Ver no celular</button>
+  <button id="skinBtn" type="button" aria-haspopup="true" aria-expanded="false">Tema: Plataforma 8 bits</button>
   <div id="clock"><span id="time">--:--</span><small>Nazaré Paulista, SP</small></div>
 </footer>
 </div>`;
