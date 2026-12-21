@@ -296,3 +296,23 @@ h1,h3,h4{font-family:var(--fh),sans-serif;line-height:1.05;margin:0}
 .mtheme button[aria-checked=true]{background:var(--paper2)}
 .m #skinBtn{display:none}
 .m #menu{max-height:calc(100vh - 80px);overflow:auto}
+
+/* ---------- tema Costa Neon: cidade litorânea ao pôr do sol, neon e palmeiras ---------- */
+:root[data-skin=neon]{color-scheme:dark;--paper:#1c0b2b;--paper2:#2a1240;--ink:#ffeaf6;--soft:#d6a9d2;--line:#ff4fa3;--shadow:#08020f;--tomato:#ff4fa3;--th:#140620;--sun:#ffb347;--teal:#3ee6ff;--title-off:#3a1a52;--bar:#12061c;--fh:"Chakra Petch";--fb:"Space Grotesk";--sky:#2a0d3d}
+[data-skin=neon] .win{box-shadow:0 0 0 1px #ffb347,6px 6px 0 #08020f}
+[data-skin=neon] .win.on{border-color:#ff4fa3;box-shadow:0 0 14px rgba(255,79,163,.55),6px 6px 0 #08020f}
+[data-skin=neon] .win.on .tb{background:linear-gradient(90deg,#ff4fa3,#ff8a3d)}
+[data-skin=neon] .win.on .tb h2{color:#140620}
+[data-skin=neon] .tb h2{font-style:italic;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+[data-skin=neon] .btn.hot{background:linear-gradient(90deg,#ff4fa3,#ff8a3d);color:#140620;border-color:#140620}
+[data-skin=neon] .pdr .r{background:#341650}
+[data-skin=neon] .hero h1{font-style:italic;text-transform:uppercase;text-shadow:3px 3px 0 #ff4fa3}
+[data-skin=neon] .stage{background:linear-gradient(#2a0d3d,#c2307a 70%,#ff8a3d)}
+[data-skin=neon] .stage .hill{background:#14061f;clip-path:polygon(0 100%,0 45%,8% 45%,8% 15%,16% 15%,16% 50%,30% 50%,30% 30%,44% 30%,44% 5%,54% 5%,54% 40%,70% 40%,70% 20%,84% 20%,84% 55%,100% 55%,100% 100%)}
+[data-skin=neon] .stage .ground{background:linear-gradient(#1c0b2b,#0c0414);border-top:3px solid #3ee6ff}
+[data-skin=neon] .stage .path{background:repeating-linear-gradient(90deg,#ffb347 0 12px,transparent 12px 20px)}
+[data-skin=neon] .node i::after{--c:#3ee6ff}
+[data-skin=neon] .node.done i::after{--c:#ffb347}
+[data-skin=neon] .node.boss i::after{--c:#ff4fa3}
+[data-skin=neon] #boot .logo{color:#ffb347;font-style:italic;text-shadow:3px 3px 0 #ff4fa3,0 0 18px rgba(255,79,163,.6)}
+[data-skin=neon] .note{background:#ffb347}
