@@ -1,0 +1,113 @@
+// Cases que já vêm no Derico OS. O painel /admin pode importar e substituir esta lista.
+export interface BuiltInCase {
+  g: string;
+  id: string;
+  name: string;
+  sub: string;
+  color: string;
+  tag: string;
+  stack: string[];
+  p: string;
+  d: string;
+  r?: string;
+  hl?: string[];
+  todo?: string;
+  role: string;
+  quote?: string;
+  quoteBy?: string;
+}
+
+export const DEFAULT_CASES: BuiltInCase[] = [
+{g:'c',id:'zafety',name:'Zafety',sub:'Segurança do trabalho',color:'#ff5a36',
+ tag:'Formulários e documentos de segurança do trabalho no digital. Hoje, a plataforma sai do no-code para código próprio.',
+ stack:['TypeScript','React','Supabase','Python','Vercel'],
+ p:'Formulários em papel e planilhas deixavam lento registrar e consultar as rotinas de segurança. Depois, cada empresa cliente ganhou um app próprio no no-code, com dados diferentes, mensalidade alta e manutenção difícil.',
+ d:'Construí com o fundador um app simples para preencher e consultar tudo no celular. Agora levo a plataforma para código próprio, web primeiro e mobile depois, com base comum, painel central e especificações escritas antes do código.',
+ hl:['Formulários e registros de segurança digitalizados','Documentos organizados num só lugar','Usada por 10 empresas','Migração para código em andamento, versão web na frente'],
+ todo:'Acrescentar o que já mudou em custo e tempo de manutenção.',
+ role:'Criei o produto com o fundador e hoje conduzo a migração como full stack e responsável técnico.'},
+{g:'c',id:'bovichain',name:'Bovichain',sub:'Agro e rastreabilidade',color:'#ffc83d',
+ tag:'Rastreabilidade bovina e inteligência artificial para apoiar o produtor, do campo ao consumidor.',
+ stack:['Bubble.io','Supabase','Mobile','IA','n8n'],
+ p:'Acompanhar a trajetória de um animal exige juntar informações de várias etapas da criação e da cadeia produtiva.',
+ d:'Organizar os registros do nascimento do animal ao consumo da carne numa visão só, com IA gerando sugestões para o manejo do rebanho no dia a dia.',
+ hl:['Histórico de cada etapa da vida do animal','Informações centralizadas para consulta e rastreabilidade','Sugestões de IA para a criação e o manejo'],
+ role:'Full stack: módulo de IA treinado para o negócio e atendimento no WhatsApp que executa funções do sistema, com n8n e Chatwoot.'},
+{g:'c',id:'gspeed',name:'Gspeed',sub:'Operações e gestão',color:'#1f7f80',
+ tag:'Uma operação inteira conectada: vendas, logística e processos num único sistema.',
+ stack:['Bubble','APIs'],
+ p:'A empresa tocava a operação com documentos, planilhas e mais de três aplicativos. A informação ficava espalhada e decidir era difícil.',
+ d:'Reunir vendas, logística, importação e exportação numa plataforma só, com os dados da empresa centralizados.',
+ hl:['Controles que viviam em várias ferramentas agora num lugar','Vendas, logística, importação e exportação acompanhadas juntas','Visão integrada da operação para decidir'],
+ role:'Projeto da minha software house, a Arte & Inovação.'},
+{g:'c',id:'hostgenius',name:'Hostgenius',sub:'SaaS de imóveis',color:'#ff5a36',
+ tag:'Imóveis, anúncios e reservas organizados numa plataforma de gestão.',
+ stack:['Bubble','APIs','Airbnb','Vrbo'],
+ p:'Quem administra muitos imóveis de locação precisa acompanhar anúncios, disponibilidade, valores, taxas e relatórios em canais diferentes.',
+ d:'Uma plataforma SaaS que centraliza as propriedades e gerencia os anúncios em canais como Airbnb e Vrbo, com a operação num só lugar.',
+ hl:['Cadastro, edição e publicação de imóveis','Disponibilidade e valores das diárias','Taxas e relatórios','Informações de vários canais juntas'],
+ role:'Construí a versão da plataforma em Bubble. A versão seguinte, em código, foi uma entrega separada.'},
+{g:'c',id:'lumy',name:'Lumy',sub:'Gestão de salões',color:'#ffc83d',
+ tag:'Da agenda às comissões: a gestão do salão sem comandas de papel.',
+ stack:['Next.js','TypeScript','Supabase','React Query','shadcn/ui'],
+ p:'Agendamentos, comandas, fechamento de caixa e cálculo de comissões eram feitos à mão pela dona do salão.',
+ d:'Um sistema para a rotina do salão: clientes e serviços, valores a cobrar, caixa, relatórios e comissões de cada profissional.',
+ hl:['Agenda e comandas digitais','Clientes, serviços e valores registrados','Controle de caixa e relatórios em PDF e Excel','Comissões calculadas pelo sistema'],
+ quote:'O nível de rigor técnico e a sensibilidade de design da A&I transformaram nosso produto.',
+ role:'Produto e desenvolvimento full stack.'},
+{g:'c',id:'jobsbet',name:'Jobs.bet',sub:'Recrutamento com IA',color:'#1f7f80',
+ tag:'Inteligência artificial para simplificar candidaturas e ligar talentos às vagas de iGaming.',
+ stack:['Bubble','n8n','Supabase','IA'],
+ p:'Cadastrar o currículo à mão toma tempo de quem procura emprego, e achar vagas que combinem com o perfil também é difícil.',
+ d:'A IA lê o currículo em PDF e preenche o perfil sozinha, recomenda vagas pelo currículo, e a área administrativa ganhou ferramentas para campanhas e métricas.',
+ hl:['Perfil preenchido a partir do PDF','Vagas recomendadas com análise de IA','Campanhas e métricas na área administrativa'],
+ role:'Evolução da plataforma e implementação dos recursos com IA.'},
+{g:'c',id:'bestbefore',name:'BestBefore',sub:'Marketplace B2B',color:'#ff5a36',
+ tag:'Um marketplace B2B que transforma produtos perto do vencimento em negócio.',
+ stack:['Bubble.io'],
+ p:'Empresas com produtos perto do vencimento precisam vender a tempo, e outras querem comprar com desconto para revender rápido.',
+ d:'Um marketplace entre empresas que junta as duas pontas: quem precisa escoar estoque e quem compra com valor reduzido.',
+ hl:['Compra e venda entre empresas','Ofertas de produtos perto do vencimento','Escoamento de estoque e compra para revenda'],
+ role:'Projeto da minha software house, a Arte & Inovação.'},
+{g:'c',id:'izicasa',name:'Izicasa',sub:'Marketplace de reformas',color:'#ffc83d',
+ tag:'Profissionais, portfólios e serviços para quem quer construir ou reformar.',
+ stack:['Bubble.io'],
+ p:'Quem vai contratar alguém para obra ou reforma quer ver trabalhos anteriores e saber onde a pessoa atende. O profissional precisa mostrar o que faz.',
+ d:'Um marketplace de construção, design e reforma: o profissional divulga seu portfólio e o cliente busca por localização, com fotos e indicações.',
+ hl:['Perfis e portfólios de profissionais','Fotos de serviços feitos','Busca por localização','Indicações para ajudar na escolha'],
+ role:'Projeto da minha software house, a Arte & Inovação.'},
+{g:'c',id:'spinrank',name:'SpinRank',sub:'Comunidade de esporte',color:'#1f7f80',
+ tag:'Uma comunidade para conectar jogadores e organizar o tênis de mesa.',
+ stack:['TypeScript','PL/pgSQL'],
+ p:'Jogadores de tênis de mesa organizam clubes, partidas e torneios em lugares diferentes.',
+ d:'Um app só para tudo isso: vínculo com clubes, amistosos, desafios, rankings, torneios e partidas de campeonato.',
+ hl:['Comunidade de jogadores e clubes','Amistosos e desafios','Rankings','Torneios e partidas de campeonato'],
+ role:'Projeto da minha software house, a Arte & Inovação.'},
+{g:'p',id:'raiox',name:'Raio-X',sub:'Finanças pessoais',color:'#ff5a36',
+ tag:'Painel financeiro pessoal com Open Finance, leitura de faturas e IA, pensado para privacidade.',
+ stack:['Next.js 15','TypeScript','Postgres','Drizzle','Pluggy'],
+ p:'Ver contas e cartões num lugar só costuma exigir entregar dados financeiros a um app de terceiros.',
+ d:'Conectar os bancos por Open Finance e ler as faturas em PDF dentro do próprio navegador. A IA pode vir de vários provedores, para não depender de um só.',
+ r:'Contas, cartões e faturas reunidos num painel, com a leitura dos PDFs feita no aparelho de quem usa.',todo:'Acrescentar quem usa e com que frequência.',
+ role:'Projeto meu, do produto ao código.'},
+{g:'p',id:'tribuna',name:'Tribuna',sub:'Teleprompter por voz',color:'#ffc83d',
+ tag:'Teleprompter Android que acompanha a voz de quem fala, em tempo real e sem internet.',
+ stack:['Kotlin','Jetpack Compose','Vosk'],
+ p:'Teleprompter comum rola numa velocidade fixa. Quem fala pausa, improvisa um pouco e perde a linha.',
+ d:'Reconhecer a fala no próprio celular, sem internet e sem mandar áudio para lugar nenhum, e rolar o texto conforme a pessoa avança.',
+ r:'O texto anda junto com a voz, offline.',todo:'Acrescentar um vídeo curto do app em uso.',
+ role:'Projeto meu, da ideia ao app.'},
+{g:'p',id:'jw',name:'JW Gestão',sub:'Organização de congregações',color:'#1f7f80',
+ tag:'Membros, reuniões, designações e escalas num só lugar, com avisos em tempo real.',
+ stack:['React','TypeScript','Supabase','Capacitor'],
+ p:'Designações e escalas mudam toda semana e circulam em papel e mensagens soltas, o que gera esquecimento e retrabalho.',
+ d:'Um app web que também vira app Android com o mesmo código, com notificações em tempo real e escalas exportadas em PDF e JPG.',
+ r:'Escalas montadas no sistema, avisos automáticos e exportação pronta para compartilhar.',todo:'Acrescentar quantas pessoas usam.',
+ role:'Produto e desenvolvimento full stack.'},
+{g:'p',id:'assiste',name:'Assiste Aí',sub:'Filmes e séries com amigos',color:'#7b5cff',
+ tag:'App para pesquisar filmes e séries, dar nota, ver onde assistir e acompanhar o que os amigos estão vendo. Entrada só por convite.',
+ stack:['Expo','TypeScript','TanStack Query','Supabase','TMDB'],
+ p:'Para escolher o que ver, a gente pula entre o app de notas, a lista anotada no celular, a busca do streaming e a conversa com os amigos.',
+ d:'A primeira versão foi feita só por agentes de IA, como teste: ficou lenta, cara e longe do que eu queria. Recomecei do zero com planejamento (PRD, documento técnico e protótipo antes do código) e um MVP enxuto: busca, nota com enredo, atuação e imagem e som, lista "Quero assistir", onde assistir no Brasil e temas visuais de ingresso de cinema. Web primeiro, com o código já pronto para virar app.',
+ r:'V1 no ar em dezembro de 2026, com selo de recomendação e ranking da semana, do mês e do ano. A V2 traz "Assistindo agora" no feed e conversas por título.',todo:'Acrescentar quantas pessoas usam.',
+ role:'Projeto meu, do produto ao código.'}];

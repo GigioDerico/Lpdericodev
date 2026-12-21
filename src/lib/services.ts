@@ -1,5 +1,21 @@
 // Service layer to interact with our new Serverless API
 
+// Dados do case mostrados no Derico OS (janela de cases)
+export interface OsCase {
+  slug?: string;
+  sub?: string;
+  color?: string;
+  problem?: string;
+  decision?: string;
+  result?: string;
+  highlights?: string[];
+  role?: string;
+  quote?: string;
+  quote_by?: string;
+  order?: number;
+  hidden?: boolean;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -9,6 +25,7 @@ export interface Project {
   tags: string[];
   link: string | null;
   highlighted: boolean;
+  os_case?: OsCase | null;
   created_at?: string;
 }
 

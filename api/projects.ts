@@ -4,6 +4,21 @@ export const config = {
     runtime: 'edge', // Using edge runtime for performance
 };
 
+// Coluna extra com os dados do case no Derico OS (problema, decisão, resultado...).
+// É criada na primeira chamada e não muda nenhuma coluna que já existe.
+let schemaReady: Promise<unknown> | null = null;
+function ensureSchema() {
+    if (!schemaReady && sql) {
+        schemaReady = sql`ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS os_case jsonb`.catch((e) => {
+            schemaReady = null;
+            throw e;
+        });
+    }
+    return schemaReady;
+}
+
+const caseJson = (v: unknown) => (v && typeof v === 'object' ? JSON.stringify(v) : null);
+
 export default async function handler(req: Request) {
     if (!sql) {
         return new Response(JSON.stringify({ error: "Database not configured" }), { status: 500 });
@@ -13,6 +28,7 @@ export default async function handler(req: Request) {
     const id = url.searchParams.get('id');
 
     try {
+        await ensureSchema();
         switch (req.method) {
             case 'GET': {
                 const result = await sql`
@@ -23,11 +39,11 @@ export default async function handler(req: Request) {
 
             case 'POST': {
                 const body = await req.json();
-                const { title, category, description, image_url, tags, link, highlighted } = body;
+                const { title, category, description, image_url, tags, link, highlighted, os_case } = body;
 
                 const result = await sql`
-          INSERT INTO public.projects (title, category, description, image_url, tags, link, highlighted)
-          VALUES (${title}, ${category}, ${description}, ${image_url}, ${tags}, ${link}, ${highlighted})
+          INSERT INTO public.projects (title, category, description, image_url, tags, link, highlighted, os_case)
+          VALUES (${title}, ${category}, ${description}, ${image_url}, ${tags}, ${link}, ${highlighted}, ${caseJson(os_case)}::jsonb)
           RETURNING *
         `;
 
@@ -38,7 +54,7 @@ export default async function handler(req: Request) {
                 if (!id) return new Response(JSON.stringify({ error: "ID is required" }), { status: 400 });
 
                 const body = await req.json();
-                const { title, category, description, image_url, tags, link, highlighted } = body;
+                const { title, category, description, image_url, tags, link, highlighted, os_case } = body;
 
                 const result = await sql`
           UPDATE public.projects
@@ -49,6 +65,7 @@ export default async function handler(req: Request) {
               tags = ${tags},
               link = ${link},
               highlighted = ${highlighted},
+              os_case = ${caseJson(os_case)}::jsonb,
               updated_at = NOW()
           WHERE id = ${id}
           RETURNING *

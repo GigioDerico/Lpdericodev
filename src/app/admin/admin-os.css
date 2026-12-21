@@ -1,0 +1,107 @@
+/* Painel /admin no estilo Plataforma 8 bits do Derico OS.
+   Recolore as classes Tailwind do painel sem mexer em cada tela. */
+.admin-os {
+  --ink: #20160f;
+  --paper: #fffdf5;
+  --paper2: #ffe9bd;
+  --soft: #6b5546;
+  --red: #e04b3a;
+  --red-d: #b8382a;
+  --yellow: #ffc83d;
+  --green: #4fc24f;
+  background: linear-gradient(#7cc4ff, #c4e8ff 70%) fixed !important;
+  color: var(--ink) !important;
+  font-family: Nunito, system-ui, sans-serif !important;
+}
+.admin-os::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #4fc24f 0 16px, #3fa83f 16px 32px);
+  border-top: 3px solid var(--ink);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* fundos decorativos antigos */
+.admin-os [class*="radial-gradient"],
+.admin-os [class*="linear-gradient(rgba"] { display: none !important; }
+
+/* superfícies */
+.admin-os [class*="bg-slate-9"],
+.admin-os [class*="bg-slate-8"] { background: var(--paper) !important; backdrop-filter: none !important; }
+.admin-os aside { background: var(--paper) !important; border-right: 3px solid var(--ink) !important; }
+.admin-os [class*="bg-slate-9"].border,
+.admin-os [class*="bg-slate-9"][class*="border "] { border-width: 3px !important; box-shadow: 5px 5px 0 var(--ink) !important; }
+.admin-os [class*="shadow-"] { --tw-shadow-color: transparent; }
+
+/* cantos retos e bordas escuras */
+.admin-os [class*="rounded"] { border-radius: 0 !important; }
+.admin-os [class*="border-slate-"],
+.admin-os [class*="border-indigo-"],
+.admin-os [class*="border-cyan-"] { border-color: var(--ink) !important; }
+
+/* textos */
+.admin-os [class*="text-white"],
+.admin-os [class*="text-slate-1"],
+.admin-os [class*="text-slate-2"] { color: var(--ink) !important; }
+.admin-os [class*="text-slate-3"],
+.admin-os [class*="text-slate-4"],
+.admin-os [class*="text-slate-5"],
+.admin-os [class*="text-slate-6"],
+.admin-os [class*="text-slate-7"] { color: var(--soft) !important; }
+.admin-os [class*="text-indigo-"],
+.admin-os [class*="text-cyan-"] { color: var(--red-d) !important; }
+.admin-os .text-transparent { color: var(--ink) !important; background: none !important; -webkit-background-clip: initial !important; }
+
+/* títulos em fonte de pixel */
+.admin-os h1,
+.admin-os h2,
+.admin-os h3 { font-family: "Press Start 2P", monospace !important; letter-spacing: 0 !important; line-height: 1.5 !important; }
+.admin-os h1 { font-size: 18px !important; }
+.admin-os h2 { font-size: 14px !important; }
+.admin-os h3 { font-size: 12px !important; }
+
+/* botões principais */
+.admin-os [class*="bg-indigo-6"],
+.admin-os [class*="bg-indigo-5"]:not([class*="/"]),
+.admin-os [class*="from-indigo"] {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 3px solid var(--ink) !important;
+  box-shadow: 3px 3px 0 var(--ink) !important;
+  font-family: "Press Start 2P", monospace !important;
+  font-size: 11px !important;
+}
+.admin-os [class*="bg-indigo-6"]:hover,
+.admin-os [class*="bg-indigo-5"]:not([class*="/"]):hover { background: var(--red-d) !important; }
+.admin-os [class*="bg-indigo-6"]:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink) !important; }
+.admin-os [class*="bg-indigo-6"] *,
+.admin-os [class*="bg-indigo-5"]:not([class*="/"]) * { color: #fff !important; }
+
+/* item ativo do menu e etiquetas */
+.admin-os [class*="bg-indigo-500/"],
+.admin-os [class*="bg-cyan-500/"] { background: var(--paper2) !important; color: var(--ink) !important; border: 2px solid var(--ink) !important; }
+.admin-os nav button:hover { background: var(--yellow) !important; color: var(--ink) !important; }
+
+/* campos */
+.admin-os input:not([type="checkbox"]):not([type="color"]),
+.admin-os textarea,
+.admin-os select {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 2px 2px 0 rgba(32, 22, 15, 0.15);
+}
+.admin-os input::placeholder,
+.admin-os textarea::placeholder { color: #9a8676 !important; }
+.admin-os input:focus,
+.admin-os textarea:focus { outline: 3px solid var(--yellow) !important; outline-offset: 0; }
+.admin-os input[type="checkbox"] { accent-color: var(--red); }
+
+/* modais */
+.admin-os [class*="bg-black/"] { background: rgba(20, 30, 60, 0.55) !important; }

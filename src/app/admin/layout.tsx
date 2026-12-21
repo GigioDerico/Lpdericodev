@@ -3,6 +3,7 @@ import { Outlet, useNavigate, useLocation } from "react-router";
 import { motion } from "motion/react";
 import { LayoutDashboard, LogOut, FileText, MessageSquare, Settings, Menu, X, Plug } from "lucide-react";
 import { auth } from "../../lib/auth";
+import "./admin-os.css";
 
 export default function AdminLayout() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -36,7 +37,7 @@ export default function AdminLayout() {
 
     if (isLoading) {
         return (
-            <div className="flex h-screen bg-slate-950 items-center justify-center">
+            <div className="admin-os flex h-screen bg-slate-950 items-center justify-center">
                 <div className="w-8 h-8 border-2 border-indigo-400/30 border-t-indigo-400 rounded-full animate-spin" />
             </div>
         );
@@ -47,12 +48,12 @@ export default function AdminLayout() {
     const currentUser = auth.getCurrentUser();
 
     return (
-        <div className="flex h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30">
+        <div className="admin-os flex h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30">
 
             {/* Mobile Header */}
             <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-xl border-b border-slate-800 px-4 py-3 flex justify-between items-center">
                 <h1 className="text-lg font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                    Derico Admin
+                    Derico OS · Painel
                 </h1>
                 <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-slate-400">
                     {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -68,7 +69,7 @@ export default function AdminLayout() {
       `}>
                 <div className="p-6 border-b border-slate-800 hidden md:block">
                     <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                        Derico Admin
+                        Derico OS · Painel
                     </h1>
                 </div>
 

@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Plus, Pencil, Trash2, X, Loader2, Image as ImageIcon, Link as LinkIcon, Save, Search } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Loader2, Image as ImageIcon, Link as LinkIcon, Save, Search, Download } from "lucide-react";
 import { toast } from "sonner";
-import { ProjectsService, Project } from "../../../lib/services";
+import { ProjectsService, Project, OsCase } from "../../../lib/services";
+import { DEFAULT_CASES } from "../../derico-os/cases";
+
+const emptyCase: OsCase = { sub: "", color: "#ff5a36", problem: "", decision: "", result: "", highlights: [], role: "", quote: "", quote_by: "", order: 0, hidden: false };
+const inputClass = "w-full px-4 py-2 bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-indigo-500";
 
 export default function AdminProjects() {
     const [projects, setProjects] = useState<Project[]>([]);
@@ -22,7 +26,11 @@ export default function AdminProjects() {
         highlighted: false
     });
     const [tagsInput, setTagsInput] = useState("");
+    const [osCase, setOsCase] = useState<OsCase>(emptyCase);
+    const [showInOs, setShowInOs] = useState(false);
+    const [highlightsInput, setHighlightsInput] = useState("");
     const [saving, setSaving] = useState(false);
+    const [importing, setImporting] = useState(false);
 
     useEffect(() => {
         fetchProjects();
@@ -53,6 +61,10 @@ export default function AdminProjects() {
                 highlighted: project.highlighted
             });
             setTagsInput(project.tags?.join(", ") || "");
+            const c = project.os_case;
+            setShowInOs(!!c && !c.hidden);
+            setOsCase({ ...emptyCase, ...(c || {}), order: c?.order ?? projects.length });
+            setHighlightsInput((c?.highlights || []).join("\n"));
         } else {
             setEditingProject(null);
             setFormData({
@@ -65,6 +77,9 @@ export default function AdminProjects() {
                 highlighted: false
             });
             setTagsInput("");
+            setShowInOs(true);
+            setOsCase({ ...emptyCase, order: projects.length });
+            setHighlightsInput("");
         }
         setIsModalOpen(true);
     };
@@ -78,6 +93,12 @@ export default function AdminProjects() {
                 ...formData,
                 tags: tagsInput.split(",").map(t => t.trim()).filter(Boolean),
                 link: formData.link || null, // Ensure empty string becomes null
+                os_case: {
+                    ...osCase,
+                    highlights: highlightsInput.split("\n").map(t => t.trim()).filter(Boolean),
+                    order: Number(osCase.order) || 0,
+                    hidden: !showInOs,
+                },
             };
 
             if (editingProject) {
@@ -110,6 +131,47 @@ export default function AdminProjects() {
         }
     };
 
+    const hasOsCases = projects.some(p => p.os_case && !p.os_case.hidden);
+
+    const handleImport = async () => {
+        if (!confirm("Importar os " + DEFAULT_CASES.length + " cases que já estão no Derico OS? Eles viram projetos aqui no painel para você editar.")) return;
+        setImporting(true);
+        try {
+            for (const [i, c] of DEFAULT_CASES.entries()) {
+                await ProjectsService.create({
+                    title: c.name,
+                    category: c.sub,
+                    description: c.tag,
+                    image_url: "",
+                    tags: c.stack,
+                    link: null,
+                    highlighted: false,
+                    os_case: {
+                        slug: c.id,
+                        sub: c.sub,
+                        color: c.color,
+                        problem: c.p,
+                        decision: c.d,
+                        result: c.r || "",
+                        highlights: c.hl || [],
+                        role: c.role,
+                        quote: c.quote || "",
+                        quote_by: c.quote ? "Depoimento do cliente no site da Arte & Inovação" : "",
+                        order: i,
+                        hidden: false,
+                    },
+                });
+            }
+            toast.success("Cases importados!");
+            fetchProjects();
+        } catch (error) {
+            toast.error("Erro ao importar os cases");
+            console.error(error);
+        } finally {
+            setImporting(false);
+        }
+    };
+
     const filteredProjects = projects.filter(p =>
         p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         p.category.toLowerCase().includes(searchTerm.toLowerCase())
@@ -120,14 +182,25 @@ export default function AdminProjects() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-white mb-2">Projetos</h1>
-                    <p className="text-slate-400">Gerencie seu portfólio de projetos.</p>
+                    <p className="text-slate-400">Os projetos marcados para o Derico OS aparecem na janela de cases do site.</p>
                 </div>
+                <div className="flex gap-2 self-start md:self-auto">
+                {!loading && !hasOsCases && (
+                    <button
+                        onClick={handleImport}
+                        disabled={importing}
+                        className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors font-medium disabled:opacity-50"
+                    >
+                        {importing ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />} Importar cases do Derico OS
+                    </button>
+                )}
                 <button
                     onClick={() => handleOpenModal()}
                     className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors font-medium self-start md:self-auto"
                 >
                     <Plus size={18} /> Novo Projeto
                 </button>
+                </div>
             </div>
 
             {/* Search */}
@@ -191,10 +264,13 @@ export default function AdminProjects() {
                             </div>
 
                             <div className="p-5 flex-1 flex flex-col">
-                                <div className="mb-2">
+                                <div className="mb-2 flex items-center justify-between gap-2">
                                     <span className="text-xs font-mono text-indigo-400 uppercase tracking-wider">
                                         {project.category}
                                     </span>
+                                    {project.os_case && !project.os_case.hidden && (
+                                        <span className="text-xs px-2 py-0.5 bg-slate-800 rounded text-slate-300">No Derico OS</span>
+                                    )}
                                 </div>
                                 <h3 className="text-lg font-bold text-white mb-2">{project.title}</h3>
                                 <p className="text-slate-400 text-sm line-clamp-2 mb-4 flex-1">
@@ -346,6 +422,70 @@ export default function AdminProjects() {
                                                 Destacar na Home
                                             </label>
                                         </div>
+                                    </div>
+
+                                    <div className="pt-4 mt-2 border-t border-slate-800 space-y-4">
+                                        <div className="flex items-center gap-3">
+                                            <input
+                                                type="checkbox"
+                                                id="show-in-os"
+                                                checked={showInOs}
+                                                onChange={e => setShowInOs(e.target.checked)}
+                                                className="w-5 h-5 rounded border-slate-700 bg-slate-800 text-indigo-600"
+                                            />
+                                            <label htmlFor="show-in-os" className="text-sm font-medium text-slate-300 cursor-pointer">
+                                                Mostrar como case no Derico OS
+                                            </label>
+                                        </div>
+                                        <p className="text-xs text-slate-500">No case, o título vira o nome, a descrição vira a frase de abertura e as tags viram a stack.</p>
+
+                                        {showInOs && (
+                                            <>
+                                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                                    <div className="space-y-2 md:col-span-2">
+                                                        <label className="text-sm font-medium text-slate-300">Subtítulo na lista</label>
+                                                        <input className={inputClass} value={osCase.sub || ""} onChange={e => setOsCase({ ...osCase, sub: e.target.value })} placeholder="Ex: Segurança do trabalho" />
+                                                    </div>
+                                                    <div className="space-y-2">
+                                                        <label className="text-sm font-medium text-slate-300">Ordem e cor</label>
+                                                        <div className="flex gap-2">
+                                                            <input type="number" className={inputClass} value={osCase.order ?? 0} onChange={e => setOsCase({ ...osCase, order: Number(e.target.value) })} />
+                                                            <input type="color" className="h-10 w-12 shrink-0 bg-slate-950 border border-slate-800 rounded-lg" value={osCase.color || "#ff5a36"} onChange={e => setOsCase({ ...osCase, color: e.target.value })} />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-sm font-medium text-slate-300">Problema</label>
+                                                    <textarea rows={2} className={inputClass + " resize-none"} value={osCase.problem || ""} onChange={e => setOsCase({ ...osCase, problem: e.target.value })} />
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-sm font-medium text-slate-300">Decisão</label>
+                                                    <textarea rows={3} className={inputClass + " resize-none"} value={osCase.decision || ""} onChange={e => setOsCase({ ...osCase, decision: e.target.value })} />
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-sm font-medium text-slate-300">Resultado</label>
+                                                    <textarea rows={2} className={inputClass + " resize-none"} value={osCase.result || ""} onChange={e => setOsCase({ ...osCase, result: e.target.value })} />
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-sm font-medium text-slate-300">Destaques (um por linha, no lugar do resultado)</label>
+                                                    <textarea rows={3} className={inputClass + " resize-none"} value={highlightsInput} onChange={e => setHighlightsInput(e.target.value)} />
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-sm font-medium text-slate-300">Meu papel</label>
+                                                    <input className={inputClass} value={osCase.role || ""} onChange={e => setOsCase({ ...osCase, role: e.target.value })} placeholder="Ex: Produto e desenvolvimento full stack." />
+                                                </div>
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                    <div className="space-y-2">
+                                                        <label className="text-sm font-medium text-slate-300">Depoimento no case (opcional)</label>
+                                                        <textarea rows={2} className={inputClass + " resize-none"} value={osCase.quote || ""} onChange={e => setOsCase({ ...osCase, quote: e.target.value })} />
+                                                    </div>
+                                                    <div className="space-y-2">
+                                                        <label className="text-sm font-medium text-slate-300">Quem disse</label>
+                                                        <input className={inputClass} value={osCase.quote_by || ""} onChange={e => setOsCase({ ...osCase, quote_by: e.target.value })} placeholder="Ex: Cliente, empresa" />
+                                                    </div>
+                                                </div>
+                                            </>
+                                        )}
                                     </div>
                                 </form>
                             </div>

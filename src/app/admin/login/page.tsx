@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Lock, Mail, ArrowRight, AlertCircle, Terminal, ArrowLeft, KeyRound, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router";
 import { auth } from "../../../lib/auth";
+import "../admin-os.css";
 
 type ViewMode = "login" | "forgot" | "reset";
 
@@ -102,7 +103,7 @@ export default function AdminLogin() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="admin-os min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
             {/* Background Effects */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-slate-950 to-slate-950" />
             <div className="absolute inset-0 bg-[linear-gradient(rgba(18,24,27,0)_0%,rgba(99,102,241,0.03)_50%,rgba(18,24,27,0)_100%)] pointer-events-none" />

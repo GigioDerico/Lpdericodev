@@ -1,6 +1,7 @@
 // Motor do Derico OS: janelas, temas, cases, terminal e fundos animados.
 // Primeira versão portada da prévia aprovada; a ideia é ir quebrando em componentes React.
 // @ts-nocheck
+import { DEFAULT_CASES } from "./cases";
 let mounted = false;
 
 export function mountDericoOS(): void {
@@ -46,100 +47,7 @@ function drawIcons(scope){const sk=ICOSKIN[document.documentElement.dataset.skin
 const px=(name,over={})=>{const g=ICONS[name],w=g[0].length,h=g.length;let r='';g.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${over[c]||PAL[c]}"/>`}));return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
 
 /* ---------- content ---------- */
-const CASES=[
-{g:'c',id:'zafety',name:'Zafety',sub:'Segurança do trabalho',color:'#ff5a36',
- tag:'Formulários e documentos de segurança do trabalho no digital. Hoje, a plataforma sai do no-code para código próprio.',
- stack:['TypeScript','React','Supabase','Python','Vercel'],
- p:'Formulários em papel e planilhas deixavam lento registrar e consultar as rotinas de segurança. Depois, cada empresa cliente ganhou um app próprio no no-code, com dados diferentes, mensalidade alta e manutenção difícil.',
- d:'Construí com o fundador um app simples para preencher e consultar tudo no celular. Agora levo a plataforma para código próprio, web primeiro e mobile depois, com base comum, painel central e especificações escritas antes do código.',
- hl:['Formulários e registros de segurança digitalizados','Documentos organizados num só lugar','Usada por 10 empresas','Migração para código em andamento, versão web na frente'],
- todo:'Acrescentar o que já mudou em custo e tempo de manutenção.',
- role:'Criei o produto com o fundador e hoje conduzo a migração como full stack e responsável técnico.'},
-{g:'c',id:'bovichain',name:'Bovichain',sub:'Agro e rastreabilidade',color:'#ffc83d',
- tag:'Rastreabilidade bovina e inteligência artificial para apoiar o produtor, do campo ao consumidor.',
- stack:['Bubble.io','Supabase','Mobile','IA','n8n'],
- p:'Acompanhar a trajetória de um animal exige juntar informações de várias etapas da criação e da cadeia produtiva.',
- d:'Organizar os registros do nascimento do animal ao consumo da carne numa visão só, com IA gerando sugestões para o manejo do rebanho no dia a dia.',
- hl:['Histórico de cada etapa da vida do animal','Informações centralizadas para consulta e rastreabilidade','Sugestões de IA para a criação e o manejo'],
- role:'Full stack: módulo de IA treinado para o negócio e atendimento no WhatsApp que executa funções do sistema, com n8n e Chatwoot.'},
-{g:'c',id:'gspeed',name:'Gspeed',sub:'Operações e gestão',color:'#1f7f80',
- tag:'Uma operação inteira conectada: vendas, logística e processos num único sistema.',
- stack:['Bubble','APIs'],
- p:'A empresa tocava a operação com documentos, planilhas e mais de três aplicativos. A informação ficava espalhada e decidir era difícil.',
- d:'Reunir vendas, logística, importação e exportação numa plataforma só, com os dados da empresa centralizados.',
- hl:['Controles que viviam em várias ferramentas agora num lugar','Vendas, logística, importação e exportação acompanhadas juntas','Visão integrada da operação para decidir'],
- role:'Projeto da minha software house, a Arte & Inovação.'},
-{g:'c',id:'hostgenius',name:'Hostgenius',sub:'SaaS de imóveis',color:'#ff5a36',
- tag:'Imóveis, anúncios e reservas organizados numa plataforma de gestão.',
- stack:['Bubble','APIs','Airbnb','Vrbo'],
- p:'Quem administra muitos imóveis de locação precisa acompanhar anúncios, disponibilidade, valores, taxas e relatórios em canais diferentes.',
- d:'Uma plataforma SaaS que centraliza as propriedades e gerencia os anúncios em canais como Airbnb e Vrbo, com a operação num só lugar.',
- hl:['Cadastro, edição e publicação de imóveis','Disponibilidade e valores das diárias','Taxas e relatórios','Informações de vários canais juntas'],
- role:'Construí a versão da plataforma em Bubble. A versão seguinte, em código, foi uma entrega separada.'},
-{g:'c',id:'lumy',name:'Lumy',sub:'Gestão de salões',color:'#ffc83d',
- tag:'Da agenda às comissões: a gestão do salão sem comandas de papel.',
- stack:['Next.js','TypeScript','Supabase','React Query','shadcn/ui'],
- p:'Agendamentos, comandas, fechamento de caixa e cálculo de comissões eram feitos à mão pela dona do salão.',
- d:'Um sistema para a rotina do salão: clientes e serviços, valores a cobrar, caixa, relatórios e comissões de cada profissional.',
- hl:['Agenda e comandas digitais','Clientes, serviços e valores registrados','Controle de caixa e relatórios em PDF e Excel','Comissões calculadas pelo sistema'],
- quote:'O nível de rigor técnico e a sensibilidade de design da A&I transformaram nosso produto.',
- role:'Produto e desenvolvimento full stack.'},
-{g:'c',id:'jobsbet',name:'Jobs.bet',sub:'Recrutamento com IA',color:'#1f7f80',
- tag:'Inteligência artificial para simplificar candidaturas e ligar talentos às vagas de iGaming.',
- stack:['Bubble','n8n','Supabase','IA'],
- p:'Cadastrar o currículo à mão toma tempo de quem procura emprego, e achar vagas que combinem com o perfil também é difícil.',
- d:'A IA lê o currículo em PDF e preenche o perfil sozinha, recomenda vagas pelo currículo, e a área administrativa ganhou ferramentas para campanhas e métricas.',
- hl:['Perfil preenchido a partir do PDF','Vagas recomendadas com análise de IA','Campanhas e métricas na área administrativa'],
- role:'Evolução da plataforma e implementação dos recursos com IA.'},
-{g:'c',id:'bestbefore',name:'BestBefore',sub:'Marketplace B2B',color:'#ff5a36',
- tag:'Um marketplace B2B que transforma produtos perto do vencimento em negócio.',
- stack:['Bubble.io'],
- p:'Empresas com produtos perto do vencimento precisam vender a tempo, e outras querem comprar com desconto para revender rápido.',
- d:'Um marketplace entre empresas que junta as duas pontas: quem precisa escoar estoque e quem compra com valor reduzido.',
- hl:['Compra e venda entre empresas','Ofertas de produtos perto do vencimento','Escoamento de estoque e compra para revenda'],
- role:'Projeto da minha software house, a Arte & Inovação.'},
-{g:'c',id:'izicasa',name:'Izicasa',sub:'Marketplace de reformas',color:'#ffc83d',
- tag:'Profissionais, portfólios e serviços para quem quer construir ou reformar.',
- stack:['Bubble.io'],
- p:'Quem vai contratar alguém para obra ou reforma quer ver trabalhos anteriores e saber onde a pessoa atende. O profissional precisa mostrar o que faz.',
- d:'Um marketplace de construção, design e reforma: o profissional divulga seu portfólio e o cliente busca por localização, com fotos e indicações.',
- hl:['Perfis e portfólios de profissionais','Fotos de serviços feitos','Busca por localização','Indicações para ajudar na escolha'],
- role:'Projeto da minha software house, a Arte & Inovação.'},
-{g:'c',id:'spinrank',name:'SpinRank',sub:'Comunidade de esporte',color:'#1f7f80',
- tag:'Uma comunidade para conectar jogadores e organizar o tênis de mesa.',
- stack:['TypeScript','PL/pgSQL'],
- p:'Jogadores de tênis de mesa organizam clubes, partidas e torneios em lugares diferentes.',
- d:'Um app só para tudo isso: vínculo com clubes, amistosos, desafios, rankings, torneios e partidas de campeonato.',
- hl:['Comunidade de jogadores e clubes','Amistosos e desafios','Rankings','Torneios e partidas de campeonato'],
- role:'Projeto da minha software house, a Arte & Inovação.'},
-{g:'p',id:'raiox',name:'Raio-X',sub:'Finanças pessoais',color:'#ff5a36',
- tag:'Painel financeiro pessoal com Open Finance, leitura de faturas e IA, pensado para privacidade.',
- stack:['Next.js 15','TypeScript','Postgres','Drizzle','Pluggy'],
- p:'Ver contas e cartões num lugar só costuma exigir entregar dados financeiros a um app de terceiros.',
- d:'Conectar os bancos por Open Finance e ler as faturas em PDF dentro do próprio navegador. A IA pode vir de vários provedores, para não depender de um só.',
- r:'Contas, cartões e faturas reunidos num painel, com a leitura dos PDFs feita no aparelho de quem usa.',todo:'Acrescentar quem usa e com que frequência.',
- role:'Projeto meu, do produto ao código.'},
-{g:'p',id:'tribuna',name:'Tribuna',sub:'Teleprompter por voz',color:'#ffc83d',
- tag:'Teleprompter Android que acompanha a voz de quem fala, em tempo real e sem internet.',
- stack:['Kotlin','Jetpack Compose','Vosk'],
- p:'Teleprompter comum rola numa velocidade fixa. Quem fala pausa, improvisa um pouco e perde a linha.',
- d:'Reconhecer a fala no próprio celular, sem internet e sem mandar áudio para lugar nenhum, e rolar o texto conforme a pessoa avança.',
- r:'O texto anda junto com a voz, offline.',todo:'Acrescentar um vídeo curto do app em uso.',
- role:'Projeto meu, da ideia ao app.'},
-{g:'p',id:'jw',name:'JW Gestão',sub:'Organização de congregações',color:'#1f7f80',
- tag:'Membros, reuniões, designações e escalas num só lugar, com avisos em tempo real.',
- stack:['React','TypeScript','Supabase','Capacitor'],
- p:'Designações e escalas mudam toda semana e circulam em papel e mensagens soltas, o que gera esquecimento e retrabalho.',
- d:'Um app web que também vira app Android com o mesmo código, com notificações em tempo real e escalas exportadas em PDF e JPG.',
- r:'Escalas montadas no sistema, avisos automáticos e exportação pronta para compartilhar.',todo:'Acrescentar quantas pessoas usam.',
- role:'Produto e desenvolvimento full stack.'},
-{g:'p',id:'assiste',name:'Assiste Aí',sub:'Filmes e séries com amigos',color:'#7b5cff',
- tag:'App para pesquisar filmes e séries, dar nota, ver onde assistir e acompanhar o que os amigos estão vendo. Entrada só por convite.',
- stack:['Expo','TypeScript','TanStack Query','Supabase','TMDB'],
- p:'Para escolher o que ver, a gente pula entre o app de notas, a lista anotada no celular, a busca do streaming e a conversa com os amigos.',
- d:'A primeira versão foi feita só por agentes de IA, como teste: ficou lenta, cara e longe do que eu queria. Recomecei do zero com planejamento (PRD, documento técnico e protótipo antes do código) e um MVP enxuto: busca, nota com enredo, atuação e imagem e som, lista "Quero assistir", onde assistir no Brasil e temas visuais de ingresso de cinema. Web primeiro, com o código já pronto para virar app.',
- r:'V1 no ar em dezembro de 2026, com selo de recomendação e ranking da semana, do mês e do ano. A V2 traz "Assistindo agora" no feed e conversas por título.',todo:'Acrescentar quantas pessoas usam.',
- role:'Projeto meu, do produto ao código.'}];
+const CASES=DEFAULT_CASES.map(c=>({...c}));
 const GROUPS={c:'Clientes · Arte & Inovação',p:'Projetos pessoais'};
 const SPR={"p":["........................","........KKKKKKKK........","......KKKKKKHHHKKK......",".....KKKKHKKKKKHHKK.....",".....KKKKHKKKKKKKKK.....",".....HKSSSSSSSSSSKH.....",".....HSSSSSSSSSSSSH.....","....sHSSSSSSSSSSSSHs....","....sSSKKKSSSSKKKSSs....","....sSSSESSSSSSESSSs....","....sSSSSSSsSSSSSSSs....",".....SSSSSSssSSSSSS.....",".....SSSBBBBBBBBSSS.....",".....SSBSSWWWWSSBSS.....",".....sSSSSSSSSSSSSs.....","......sSSSBBBBSSSs......",".......sSSBBBBSSs.......","........sSSBBSSs........",".........sSSSSs.........",".......CCLWSSWLCC.......",".....CCCCcLWWLcCCCC.....","...CCCCCCCcLLcCCCCCCC...","..CCCCCCCCCcLcCCCCCCCC..","..CCCCCCCCCCLCCCCCCCCC.."],"pv":["........................","........KKKKKKKK........","......KKKKKKHHHKKK......",".....KKKKHKKKKKHHKK.....",".....KKKKHKKKKKKKKK.....",".....HKSSSSSSSSSSKH.....",".....HSSSSSSSSSSSSH.....","....sHSSSSSSSSSSSSHs....","....sSVVVVVVVVVVVVSs....","....sSVQQVVVVVQQVVSs....","....sSSSSSSsSSSSSSSs....",".....SSSSSSssSSSSSS.....",".....SSSBBBBBBBBSSS.....",".....SSBSSWWWWSSBSS.....",".....sSSSSSSSSSSSSs.....","......sSSSBBBBSSSs......",".......sSSBBBBSSs.......","........sSSBBSSs........",".........sSSSSs.........",".......CCLWSSWLCC.......",".....CCCCcLWWLcCCCC.....","...CCCCCCCcLLcCCCCCCC...","..CCCCCCCCCcLcCCCCCCCC..","..CCCCCCCCCCLCCCCCCCCC.."],"a":["...KKKKKK...","..KKKKKHHK..","..KKSSSSSK..",".sKSSSSSSSs.",".sSESSSSESs.","..SSSSsSSSS.","..SSBBBBSS..","..SSSSSSSS..","...SSBBSS...","....SBBS....","....CSSC....","..CCLWWLCC..",".CCCcLLcCCC.",".CCCCLLCCCC.",".SCCCLLCCCS.",".SCCCCCCCCS.","..CCCCCCCC..","..PPPPPPPP..","..PPP..PPP..","..PPP..PPP..",".OOOO..OOOO."],"b":["...KKKKKK...","..KKKKKHHK..","..KKSSSSSK..",".sKSSSSSSSs.",".sSESSSSESs.","..SSSSsSSSS.","..SSBBBBSS..","..SSSSSSSS..","...SSBBSS...","....SBBS....","....CSSC....","..CCLWWLCC..",".CCCcLLcCCC.",".CCCCLLCCCC.",".SCCCLLCCCS.",".SCCCCCCCCS.","..CCCCCCCC..","..PPPPPPPP..","...PPPPPP...","...PPP.PP...","...OOO.OOO.."],"av":["...KKKKKK...","..KKKKKHHK..","..KKSSSSSK..",".sKSSSSSSSs.",".sVVVVVVVVs.","..SSSSsSSSS.","..SSBBBBSS..","..SSSSSSSS..","...SSBBSS...","....SBBS....","....CSSC....","..CCLWWLCC..",".CCCcLLcCCC.",".CCCCLLCCCC.",".SCCCLLCCCS.",".SCCCCCCCCS.","..CCCCCCCC..","..PPPPPPPP..","..PPP..PPP..","..PPP..PPP..",".OOOO..OOOO."],"bv":["...KKKKKK...","..KKKKKHHK..","..KKSSSSSK..",".sKSSSSSSSs.",".sVVVVVVVVs.","..SSSSsSSSS.","..SSBBBBSS..","..SSSSSSSS..","...SSBBSS...","....SBBS....","....CSSC....","..CCLWWLCC..",".CCCcLLcCCC.",".CCCCLLCCCC.",".SCCCLLCCCS.",".SCCCCCCCCS.","..CCCCCCCC..","..PPPPPPPP..","...PPPPPP...","...PPP.PP...","...OOO.OOO.."],"po":["........................","........KKKKKKKK........","......KKKKKKHHHKKK......",".....KKKKHKKKKKHHKK.....",".....KKKKHKKKKKKKKK.....",".....HKSSSSSSSSSSKH.....",".....HSSSSSSSSSSSSH.....","....sHSSSSSSSSSSSSHs....","....sSSKKKSSSSKKKSSs....","....sSGgEgGGGGgEgGSs....","....sSGGGGGsSGGGGGSs....",".....SSSSSSssSSSSSS.....",".....SSSBBBBBBBBSSS.....",".....SSBSSWWWWSSBSS.....",".....sSSSSSSSSSSSSs.....","......sSSSBBBBSSSs......",".......sSSBBBBSSs.......","........sSSBBSSs........",".........sSSSSs.........",".......CCLWSSWLCC.......",".....CCCCcLWWLcCCCC.....","...CCCCCCCcLLcCCCCCCC...","..CCCCCCCCCcLcCCCCCCCC..","..CCCCCCCCCCLCCCCCCCCC.."],"ao":["...KKKKKK...","..KKKKKHHK..","..KKSSSSSK..",".sKSSSSSSSs.",".sGEGSSGEGs.","..SSSSsSSSS.","..SSBBBBSS..","..SSSSSSSS..","...SSBBSS...","....SBBS....","....CSSC....","..CCLWWLCC..",".CCCcLLcCCC.",".CCCCLLCCCC.",".SCCCLLCCCS.",".SCCCCCCCCS.","..CCCCCCCC..","..PPPPPPPP..","..PPP..PPP..","..PPP..PPP..",".OOOO..OOOO."],"bo":["...KKKKKK...","..KKKKKHHK..","..KKSSSSSK..",".sKSSSSSSSs.",".sGEGSSGEGs.","..SSSSsSSSS.","..SSBBBBSS..","..SSSSSSSS..","...SSBBSS...","....SBBS....","....CSSC....","..CCLWWLCC..",".CCCcLLcCCC.",".CCCCLLCCCC.",".SCCCLLCCCS.",".SCCCCCCCCS.","..CCCCCCCC..","..PPPPPPPP..","...PPPPPP...","...PPP.PP...","...OOO.OOO.."]};
 
@@ -217,6 +125,10 @@ const BIN2=[
 ['proposta_copiada_do_word_anterior.docx','Proposta gerada a partir do cadastro do cliente'],
 ['lead_esquecido_na_caixa_de_entrada.msg','Lead cai direto no CRM com aviso para quem vai atender']];
 const binList=a=>a.map(b=>`<li><span class="ic" data-ico="doc"></span><span><b>${esc(b[0])}</b><small>${esc(b[1])}</small></span></li>`).join('');
+const TESTI=[];
+APPS.depoimentos={title:'depoimentos.txt',icon:'doc',label:'Depoimentos',w:540,x:400,y:110,html:()=>`
+<p style="margin:0 0 12px;color:var(--soft)">O que clientes disseram do trabalho.</p>
+<div class="tst">${TESTI.map(t=>`<blockquote class="qt">“${esc(t.text)}”<cite>${esc(t.name||'')}${t.role?' · '+esc(t.role):''}${t.rating?' · '+'★'.repeat(Math.max(0,Math.min(5,+t.rating||0))):''}</cite></blockquote>`).join('')}</div>`};
 const ORDER=['sobre','cases','carreira','processo','terminal','contato','lixeira'];
 
 const state={open:[],case:0,lv:0};
@@ -225,7 +137,7 @@ function showCase(w,i){state.case=i;const c=CASES[i];w.querySelectorAll('[data-c
  <div class="pdr"><section><h4><i style="background:#ff5a36"></i>Problema</h4><p>${esc(c.p)}</p></section>
  <section><h4><i style="background:#1f7f80"></i>Decisão</h4><p>${esc(c.d)}</p></section>
  <section class="r"><h4><i style="background:#ffc83d"></i>${c.hl?'Destaques':'Resultado'}</h4>${c.hl?`<ul class="hl">${c.hl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(c.r)}</p>`}</section></div>
- ${c.quote?`<blockquote class="qt">“${esc(c.quote)}”<cite>Depoimento do cliente no site da Arte & Inovação</cite></blockquote>`:''}
+ ${c.quote?`<blockquote class="qt">“${esc(c.quote)}”<cite>${esc(c.quoteBy||'Depoimento do cliente')}</cite></blockquote>`:''}
  <p class="role"><b>Meu papel:</b> ${esc(c.role)}</p>`;save()}
 let walkT;function go(w,i,quiet){if(i<0||i>=LEVELS.length)return;const back=i<state.lv;state.lv=i;const L=LEVELS[i],h=w.querySelector('#hero');h.style.left=L.x+'%';h.style.transform=back?'scaleX(-1)':'';
  clearInterval(walkT);if(!quiet&&!reduce){let n=0;walkT=setInterval(()=>{h.dataset.char=n%2?'a':'b';h.innerHTML=charSVG(h.dataset.char);if(++n>7){clearInterval(walkT);h.dataset.char='a';h.innerHTML=charSVG('a')}},60)}else{h.dataset.char='a';h.innerHTML=charSVG('a')}if(!quiet&&!reduce){h.classList.remove('jump');void h.offsetWidth;h.classList.add('jump')}
@@ -284,11 +196,13 @@ function themes(open){$('#themes').classList.toggle('open',open);$('#skinBtn').s
 function setSkin(k){if(!SKINS[k])k='plat';root.dataset.skin=k;state.skin=k;$('#skinBtn').textContent='Tema: '+SKINS[k];try{localStorage.setItem('derico-tema',k)}catch(e){};paint();drawChars();drawIcons();save()}
 $('#skinBtn').onclick=e=>{e.stopPropagation();themes(!$('#themes').classList.contains('open'))};
 /* ---------- desktop, menu, clock ---------- */
-$('#icons').innerHTML=ORDER.map(k=>`<button class="ico" data-open="${k}"><span class="ic" data-ico="${APPS[k].icon}"></span><span>${esc(APPS[k].label)}</span></button>`).join('');
+function drawLaunchers(){$('#icons').innerHTML=ORDER.map(k=>`<button class="ico" data-open="${k}"><span class="ic" data-ico="${APPS[k].icon}"></span><span>${esc(APPS[k].label)}</span></button>`).join('');
 $('#icons').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
-$('#mascot').onclick=()=>openApp('sobre');
 $('#menu').innerHTML='<p>Derico OS</p>'+ORDER.map(k=>`<button role="menuitem" data-open="${k}"><span class="ic" data-ico="${APPS[k].icon}"></span>${esc(APPS[k].label)}</button>`).join('');
 $('#menu').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
+drawIcons()}
+drawLaunchers();
+$('#mascot').onclick=()=>openApp('sobre');
 function menu(open){$('#menu').classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open)}
 $('#menuBtn').onclick=e=>{e.stopPropagation();menu(!$('#menu').classList.contains('open'))};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#menuBtn'))menu(false);if(!e.target.closest('#themes,#skinBtn'))themes(false)});
@@ -372,9 +286,18 @@ const boot=$('#boot');let booted=false;
 function enter(){if(booted)return;booted=true;boot.remove();openApp('sobre')}
 function start(d){setSkin(d?.skin||state.skin);drawChars();if(restore(d)){boot.remove();booted=true;return}
  if(reduce){enter();return}
- const lines=['Memória: 12 anos de produtos ... ok','Carregando cases de produto ... 5 encontrados','Montando o mapa da carreira ... ok','Conectando TypeScript, React e Supabase ... ok'];
+ const lines=['Memória: 12 anos de produtos ... ok','Carregando cases de produto ... '+CASES.length+' encontrados','Montando o mapa da carreira ... ok','Conectando TypeScript, React e Supabase ... ok'];
  let i=0;const log=$('#bootlog');const step=()=>{if(booted)return;if(i<lines.length){log.insertAdjacentHTML('beforeend','<div>'+esc(lines[i++])+'</div>');setTimeout(step,380)}else{$('#bootgo').hidden=false;setTimeout(enter,1400)}};step();
  boot.onclick=enter;boot.onkeydown=enter;addEventListener('keydown',function k(){if(!booted)enter();removeEventListener('keydown',k)})}
+/* ---------- dados do painel /admin ---------- */
+function fromDb(p){const c=p&&p.os_case;if(!c||c.hidden)return null;
+ return{id:c.slug||String(p.id),name:p.title||'',sub:c.sub||p.category||'',color:c.color||'#ff5a36',tag:p.description||'',stack:Array.isArray(p.tags)?p.tags:[],
+ p:c.problem||'',d:c.decision||'',r:c.result||'',hl:Array.isArray(c.highlights)&&c.highlights.length?c.highlights:undefined,role:c.role||'',
+ quote:c.quote||undefined,quoteBy:c.quote_by||'',order:typeof c.order==='number'?c.order:999}}
+fetch('/api/projects').then(r=>r.ok?r.json():[]).then(rows=>{const list=(Array.isArray(rows)?rows:[]).map(fromDb).filter(Boolean).sort((a,b)=>a.order-b.order);
+ if(!list.length)return;CASES.splice(0,CASES.length,...list);if(wins.cases){closeApp('cases');openApp('cases')}}).catch(()=>{});
+fetch('/api/testimonials').then(r=>r.ok?r.json():[]).then(rows=>{TESTI.splice(0,TESTI.length,...(Array.isArray(rows)?rows:[]).filter(t=>t&&t.text));
+ if(TESTI.length&&!ORDER.includes('depoimentos')){ORDER.splice(ORDER.indexOf('contato'),0,'depoimentos');drawLaunchers()}}).catch(()=>{});
 start({});
 }
 }
