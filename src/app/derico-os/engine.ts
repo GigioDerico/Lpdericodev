@@ -193,14 +193,19 @@ const SW={fut:['#0a0718','#38e1ff','#ff7a8a'],plat:['#8ec5ff','#4fc24f','#ff4b3e
 function renderThemes(){$('#themes').innerHTML='<p>Escolha o tema</p>'+Object.keys(SKINS).map(k=>`<button role="menuitemradio" aria-checked="${state.skin===k}" data-skin="${k}"><i>${SW[k].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${esc(SKINS[k])}</button>`).join('');
  $('#themes').querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{setSkin(b.dataset.skin);themes(false)})}
 function themes(open){$('#themes').classList.toggle('open',open);$('#skinBtn').setAttribute('aria-expanded',open);if(open)renderThemes()}
-function setSkin(k){if(!SKINS[k])k='plat';root.dataset.skin=k;state.skin=k;$('#skinBtn').textContent='Tema: '+SKINS[k];try{localStorage.setItem('derico-tema',k)}catch(e){};paint();drawChars();drawIcons();save()}
+function setSkin(k){if(!SKINS[k])k='plat';root.dataset.skin=k;state.skin=k;$('#skinBtn').textContent='Tema: '+SKINS[k];try{localStorage.setItem('derico-tema',k)}catch(e){};paint();drawChars();drawIcons();renderMenuThemes();save()}
 $('#skinBtn').onclick=e=>{e.stopPropagation();themes(!$('#themes').classList.contains('open'))};
 /* ---------- desktop, menu, clock ---------- */
 function drawLaunchers(){$('#icons').innerHTML=ORDER.map(k=>`<button class="ico" data-open="${k}"><span class="ic" data-ico="${APPS[k].icon}"></span><span>${esc(APPS[k].label)}</span></button>`).join('');
 $('#icons').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
 $('#menu').innerHTML='<p>Derico OS</p>'+ORDER.map(k=>`<button role="menuitem" data-open="${k}"><span class="ic" data-ico="${APPS[k].icon}"></span>${esc(APPS[k].label)}</button>`).join('');
 $('#menu').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
+$('#menu').insertAdjacentHTML('beforeend','<div class="mtheme" id="mtheme"></div>');renderMenuThemes();
 drawIcons()}
+/* no celular, a troca de tema fica dentro do menu principal */
+function renderMenuThemes(){const box=document.getElementById('mtheme');if(!box)return;
+ box.innerHTML='<p>Tema</p>'+Object.keys(SKINS).map(k=>`<button role="menuitemradio" aria-checked="${state.skin===k}" data-skin="${k}"><i>${SW[k].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${esc(SKINS[k])}</button>`).join('');
+ box.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{setSkin(b.dataset.skin);menu(false)})}
 drawLaunchers();
 $('#mascot').onclick=()=>openApp('sobre');
 function menu(open){$('#menu').classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open)}

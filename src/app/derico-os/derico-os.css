@@ -287,3 +287,12 @@ h1,h3,h4{font-family:var(--fh),sans-serif;line-height:1.05;margin:0}
 .phone #back{position:fixed}
 @media(max-width:470px){.phone #screen{width:100vw;height:100vh;border:0;border-radius:0}}
 @media(prefers-reduced-motion:reduce){#wlogo .cur{animation:none}#mascot{animation:none}#hero{transition:none}#hero.jump,#boot .go{animation:none}}
+
+/* tema no menu principal, só no celular */
+.mtheme{display:none}
+.m .mtheme{display:block;border-top:2px solid var(--line);margin-top:6px;padding-top:4px}
+.mtheme i{display:flex;flex:none;border:2px solid #111}
+.mtheme i b{display:block;width:12px;height:18px}
+.mtheme button[aria-checked=true]{background:var(--paper2)}
+.m #skinBtn{display:none}
+.m #menu{max-height:calc(100vh - 80px);overflow:auto}
