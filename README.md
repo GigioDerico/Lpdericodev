@@ -1,67 +1,93 @@
-# 👨‍💻 LP Dev Derico
+# Derico OS · derico.dev
 
-> Landing Page moderna, de alta performance e totalmente gerenciável (com CMS próprio), desenvolvida para portfólio de engenharia de software e design UI/UX do Derico.
+> Portfólio de **Giorgio Derico**, desenvolvedor full stack com visão de produto, em forma de sistema operacional retrô fictício.
 
-![Apresentação LP Dev Derico](https://plush-caribou-17.tiiny.site/imagem-mockup-github.webp) <!-- Altere para a imagem real que quiser do seu GitHub depois -->
-🌐 **Produção (Live):** [https://www.derico.dev](https://www.derico.dev)
+🌐 **No ar:** [www.derico.dev](https://www.derico.dev)
 
-A aplicação foi criada com o intuito de apresentar uma vitrine robusta do trabalho realizado, contando com componentes altamente interativos, foco obstinado em métricas (LCP/CLS reduzido) e um prático **Painel Administrativo protegido por autenticação** para atualizar Projetos, Depoimentos e Pixels sem precisar re-escrever o código.
-
----
-
-## 🛠️ Tecnologias Principais (Tech Stack)
-
-### **Frontend (Client-Side)**
--   **React v18** + **Vite** (para roteamento super rápido e unificado de Client-Side Rendering em modo SPA)
--   **React Router v7** (gerenciamento de rotas e navegação fluida)
--   **Tailwind CSS v4** (estilização focada em classes, sem CSS externo inflado)
--   **Framer Motion** & **Tw-animate-css** (animações fluidas, scroll reveals com *intersection observer*)
--   **Radix UI** (componentes headless acessíveis via A11y, como modais e dropdowns)
--   **Lucide React** (biblioteca de ícones clean e svg-optimized)
-
-### **Backend (Serverless) / Banco de Dados**
--   **Vercel Serverless Functions / API Routes** (comunicação server-side restrita para manter a segurança e credenciais ocultas)
--   **Neon Database** (Serverless PostgresSQL rápido e globalmente distribuído)
-  
-### **Funcionalidades do Painel Admin (CMS embutido)**
--   Gerenciamento Completo (CRUD) dos **Projetos Realizados** em tempo real usando `fetch()` no Serverless do Vercel.
--   Gerenciamento (CRUD) orgânico de **Depoimentos de Clientes** com estrelas, avatares e texto.
--   Injeção dinâmica de tags de **SEO (GA4, Pixel do Meta, Hotjar)** via banco diretamente na Head da página.
--   Login e Sessão protegidos com Tokens e Encriptado SHA-256 integrados ao banco de dados Neon.
+Em vez de uma landing page comum, o site abre uma área de trabalho com janelas que dá para arrastar. Cada projeto é contado como um **case de produto**: o problema, a decisão tomada e o resultado. A ideia é mostrar o raciocínio de produto por trás de cada entrega, não só a lista de tecnologias.
 
 ---
 
-## 🚀 Como Iniciar (Ambiente de Desenvolvimento)
+## O que tem na área de trabalho
 
-### 1. Requisitos
--   Node.js (versão recente v18+) instalado.
--   npm, pnpm ou yarn.
+| Janela | O que mostra |
+| --- | --- |
+| `sobre.txt` | Quem sou, com meu personagem em pixel art |
+| `cases` | Os cases de produto: problema, decisão, resultado e meu papel |
+| `carreira.exe` | A carreira como um mapa de fases de jogo, de 2014 até hoje |
+| `como-eu-construo.app` | O processo, da descoberta à entrega |
+| `terminal` | Comandos como `ajuda`, `cases`, `abrir lumy` e `sudo contratar` |
+| `depoimentos.txt` | O que clientes disseram (aparece quando há depoimentos no painel) |
+| `contato` | LinkedIn, GitHub, e-mail e telefone |
+| `lixeira` | Os processos manuais que os sistemas tiraram da rotina dos clientes |
 
-### 2. Instalação e Execução
-1. Faça o clone deste repositório:
+### Três temas, todos originais
+
+- **Plataforma 8 bits** (o tema inicial): céu, nuvens andando, morros e bichinhos.
+- **Futuro 16 bits**: cidade à noite, nave passando e chão em grade.
+- **Escritório 90**: janelas cinza em relevo, ícones de época e a bandeira com o D.
+
+Cada tema troca as cores, as fontes, os ícones e a roupa do personagem. A escolha fica salva no navegador de quem visita. No celular o layout se ajusta sozinho, e quem prefere menos movimento vê os fundos parados.
+
+---
+
+## Stack
+
+- **React 18 + Vite 6**, com React Router 7
+- **TypeScript**
+- **Pixel art e fundos animados desenhados em código** (SVG e Canvas), sem imagens geradas
+- **Vercel Serverless Functions** em `/api`
+- **Neon** (Postgres serverless) para os dados do painel
+- **Tailwind CSS 4** no painel `/admin`
+
+---
+
+## Painel `/admin`
+
+O painel, no mesmo estilo Plataforma 8 bits, cuida do conteúdo sem mexer no código:
+
+- **Projetos:** cada projeto pode virar um case do Derico OS, com subtítulo, cor, ordem, problema, decisão, resultado (ou destaques), papel e depoimento. Um botão importa os cases que já vêm no código.
+- **Depoimentos:** aparecem na janela `depoimentos.txt`.
+- **Integrações:** GA4, Pixel da Meta e Hotjar entram em todas as páginas.
+
+Enquanto o painel não tiver cases marcados para o Derico OS, o site usa os que estão em `src/app/derico-os/cases.ts`.
+
+---
+
+## Como rodar
+
+Requisitos: Node.js 18 ou mais novo.
+
 ```bash
 git clone https://github.com/GigioDerico/Lpdericodev.git
-```
-2. Instale as bibliotecas:
-```bash
 cd Lpdericodev
 npm install
-```
-3. Crie e preencha as suas variáveis de conexões de BD locais (renomeie/crie o arquivo `.env-dev` na raiz com o seu PostgreSQL do DB Neon):
-```env
-DATABASE_URL=postgresql://seu_db_aqui...
-```
-4. Inicie o servidor:
-```bash
 npm run dev
 ```
-5. Acesse na máquina em http://localhost:5173
+
+O site abre em http://localhost:5173. Para o painel e as rotas de `/api`, crie um `.env-dev` na raiz com a conexão do Neon:
+
+```env
+DATABASE_URL=postgresql://...
+```
+
+A coluna `os_case` da tabela `projects`, que guarda os dados dos cases, é criada sozinha na primeira chamada da API.
 
 ---
 
-## 📂 Visão Geral da Arquitetura e Referências
+## Estrutura
 
-O repositório está subdividido para respeitar o conceito de componentização isolada e segurança de API. O código de acesso ao banco (arquitetura restrita) reside em `/api/`, garantindo que chaves não sejam expostas em env de browser. Já em `/src/app/`, encontramos as raízes do FrontEnd moderno do LP.
+```
+api/                  rotas serverless (projetos, depoimentos, login, integrações)
+src/app/derico-os/    o Derico OS
+  DericoOS.tsx        componente que monta a área de trabalho
+  engine.ts           janelas, temas, terminal, mapa da carreira e fundos animados
+  cases.ts            cases que já vêm no site
+  markup.ts           estrutura fixa da área de trabalho
+  derico-os.css       estilos dos três temas
+src/app/admin/        painel /admin
+```
 
-Para visualizar detalhes técnicos, leia em nosso manual:
-📘 **[Documentação Completa da Base (docs/documentation.md)](./docs/documentation.md)**
+O `engine.ts` ainda é o código da primeira prévia, levado para dentro do React. O próximo passo é ir quebrando as janelas em componentes React tipados.
+
+Mais detalhes técnicos em [docs/documentation.md](./docs/documentation.md).
