@@ -1,4 +1,5 @@
 import { sql } from './_lib/neon';
+import { isAdmin, unauthorized } from './_lib/session';
 
 export const config = {
     runtime: 'edge', // Using edge runtime for performance
@@ -13,6 +14,7 @@ export default async function handler(req: Request) {
     const key = url.searchParams.get('key');
 
     try {
+        if (req.method !== 'GET' && !(await isAdmin(req))) return unauthorized();
         switch (req.method) {
             case 'GET': {
                 if (key) {

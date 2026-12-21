@@ -1,4 +1,5 @@
 import { sql } from './_lib/neon';
+import { isAdmin } from './_lib/session';
 
 export const config = {
     runtime: 'edge',
@@ -28,6 +29,11 @@ export default async function handler(req: Request) {
         switch (action) {
             case 'signUp': {
                 const { name, email, password } = data;
+                // Só cria conta se ainda não existe nenhuma, ou se quem pede já está logado no painel
+                const users = await sql`SELECT 1 FROM neon_auth."user" LIMIT 1`;
+                if (users.length > 0 && !(await isAdmin(req))) {
+                    return new Response(JSON.stringify({ success: false, error: "Cadastro fechado." }), { status: 403 });
+                }
                 const existing = await sql`SELECT id FROM neon_auth."user" WHERE email = ${email}`;
                 if (existing.length > 0) return new Response(JSON.stringify({ success: false, error: "Este email já está cadastrado." }));
 

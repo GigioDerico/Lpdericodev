@@ -1,4 +1,5 @@
 import { sql } from './_lib/neon';
+import { isAdmin, unauthorized } from './_lib/session';
 
 export const config = {
     runtime: 'edge', // Using edge runtime for performance
@@ -29,6 +30,7 @@ export default async function handler(req: Request) {
 
     try {
         await ensureSchema();
+        if (req.method !== 'GET' && !(await isAdmin(req))) return unauthorized();
         switch (req.method) {
             case 'GET': {
                 const result = await sql`

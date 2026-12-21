@@ -1,5 +1,11 @@
 // Service layer to interact with our new Serverless API
 
+// Token do login do painel, exigido pela API para criar, editar e apagar
+function authHeaders(): Record<string, string> {
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('admin_token') : null;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 // Dados do case mostrados no Derico OS (janela de cases)
 export interface OsCase {
   slug?: string;
@@ -52,7 +58,7 @@ export const ProjectsService = {
   async create(project: Omit<Project, "id" | "created_at">) {
     const res = await fetch('/api/projects', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(project),
     });
     if (!res.ok) throw new Error("Failed to create project");
@@ -62,7 +68,7 @@ export const ProjectsService = {
   async update(id: string, project: Partial<Project>) {
     const res = await fetch(`/api/projects?id=${id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(project),
     });
     if (!res.ok) throw new Error("Failed to update project");
@@ -70,7 +76,7 @@ export const ProjectsService = {
   },
 
   async delete(id: string) {
-    const res = await fetch(`/api/projects?id=${id}`, { method: 'DELETE' });
+    const res = await fetch(`/api/projects?id=${id}`, { method: 'DELETE', headers: authHeaders() });
     if (!res.ok) throw new Error("Failed to delete project");
     return await res.json();
   },
@@ -88,7 +94,7 @@ export const TestimonialsService = {
   async create(testimonial: Omit<Testimonial, "id" | "created_at">) {
     const res = await fetch('/api/testimonials', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(testimonial),
     });
     if (!res.ok) throw new Error("Failed to create testimonial");
@@ -98,7 +104,7 @@ export const TestimonialsService = {
   async update(id: string, testimonial: Partial<Testimonial>) {
     const res = await fetch(`/api/testimonials?id=${id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(testimonial),
     });
     if (!res.ok) throw new Error("Failed to update testimonial");
@@ -106,7 +112,7 @@ export const TestimonialsService = {
   },
 
   async delete(id: string) {
-    const res = await fetch(`/api/testimonials?id=${id}`, { method: 'DELETE' });
+    const res = await fetch(`/api/testimonials?id=${id}`, { method: 'DELETE', headers: authHeaders() });
     if (!res.ok) throw new Error("Failed to delete testimonial");
     return await res.json();
   },
@@ -138,7 +144,7 @@ export const SettingsService = {
   async upsert(key: string, value: string, description?: string): Promise<SiteSetting[]> {
     const res = await fetch('/api/settings', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify({ key, value, description }),
     });
     if (!res.ok) throw new Error("Failed to upsert setting");
@@ -148,7 +154,7 @@ export const SettingsService = {
   async updateValue(key: string, value: string): Promise<SiteSetting[]> {
     const res = await fetch(`/api/settings?key=${key}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify({ value }),
     });
     if (!res.ok) throw new Error("Failed to update setting");
