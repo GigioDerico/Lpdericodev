@@ -316,3 +316,13 @@ h1,h3,h4{font-family:var(--fh),sans-serif;line-height:1.05;margin:0}
 [data-skin=neon] .node.boss i::after{--c:#ff4fa3}
 [data-skin=neon] #boot .logo{color:#ffb347;font-style:italic;text-shadow:3px 3px 0 #ff4fa3,0 0 18px rgba(255,79,163,.6)}
 [data-skin=neon] .note{background:#ffb347}
+
+/* crédito da Arte & Inovação no rodapé da área de trabalho, em todos os temas */
+#credit{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:1;padding:5px 9px;background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:3px 3px 0 var(--shadow);font:600 12px/1.2 var(--fb),sans-serif;text-decoration:none;white-space:nowrap}
+#credit b{color:var(--tomato);font-weight:700}
+#credit:hover b,#credit:focus-visible b{text-decoration:underline}
+#credit:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.m #credit{bottom:8px;font-size:11px;padding:4px 7px}
+[data-skin=plat] #credit{font-size:11px}
+[data-skin=ofc] #credit{border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:none;background:#c3c3c3}
+[data-skin=ofc] #credit b{color:#1f3550}
